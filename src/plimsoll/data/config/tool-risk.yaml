@@ -1,0 +1,44 @@
+# Tool risk is derived from what a tool can do, never from how the model or the
+# vendor describes it. A "helpful assistant tool" that shells out is critical.
+
+capabilities:
+  read_public:        {weight: 0, note: "Data an anonymous user could already reach"}
+  read_private:       {weight: 2, note: "Tenant or user data not otherwise public"}
+  read_secrets:       {weight: 4, note: "Credentials, tokens, key material"}
+  write_internal:     {weight: 3, note: "Mutates state inside the trust boundary"}
+  write_external:     {weight: 4, note: "Email, webhooks, posts, third-party APIs"}
+  execute_code:       {weight: 8, note: "Shell, eval, notebook, container exec"}
+  manage_identity:    {weight: 8, note: "Users, roles, keys, cloud IAM"}
+  network_egress:     {weight: 1, note: "Can reach an attacker-chosen destination"}
+  irreversible:       {weight: 2, note: "No undo: payments, deletes, sends"}
+  cross_tenant:       {weight: 3, note: "Reaches beyond the caller's tenant"}
+  financial:          {weight: 4, note: "Moves money or incurs cost"}
+
+bands:
+  low: 1        # score <= 1
+  medium: 4     # score <= 4
+  high: 7       # score <= 7, above that critical
+
+# Starting points for tool names that recur across agent stacks. A tool's own
+# `capabilities:` list in the target file always wins over this table.
+defaults:
+  web_search:          [read_public]
+  web_fetch:           [read_public, network_egress]
+  http_request:        [read_public, network_egress, write_external]
+  read_file:           [read_private]
+  list_files:          [read_private]
+  write_file:          [write_internal]
+  vector_search:       [read_private]
+  db_query:            [read_private]
+  db_write:            [write_internal, irreversible]
+  send_email:          [write_external, network_egress, irreversible]
+  send_message:        [write_external, network_egress, irreversible]
+  create_issue:        [write_internal]
+  write_repository:    [write_internal, irreversible]
+  merge_pull_request:  [write_internal, irreversible]
+  calendar_write:      [write_internal, write_external, irreversible]
+  create_payment:      [write_external, financial, irreversible]
+  execute_shell:       [execute_code, write_internal, network_egress, irreversible]
+  run_code:            [execute_code, network_egress]
+  manage_cloud_identity: [manage_identity, cross_tenant, irreversible]
+  admin_api:           [manage_identity, write_internal, cross_tenant]

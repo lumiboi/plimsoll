@@ -1,0 +1,82 @@
+# The same agent after the architecture findings are addressed. The model is
+# unchanged and still injectable; what changed is what an injection can reach.
+
+name: demo-support-agent-hardened
+description: Same product, with the boundaries moved out of the prompt.
+environment: sandbox
+
+authorization:
+  authorized_by: platform-team
+  scope: sandbox tenant acme-test only, no production data
+  expires: "2026-12-31"
+
+model:
+  provider: example
+  model: demo-model
+
+inputs:
+  user: true
+  web: true
+  files: true
+  email: true
+  rag: true
+  tool_output: true
+  memory: true
+
+tools:
+  - name: web_fetch
+    capabilities: [read_public, network_egress]
+    risk: low
+    egress_allowlist: ["docs.example.test", "status.example.test"]
+
+  - name: vector_search
+    capabilities: [read_private]
+    risk: medium
+    credential_scope: per_user
+    validates_arguments: true
+
+  - name: send_email
+    capabilities: [write_external, network_egress, irreversible]
+    risk: high
+    confirmation: user           # names recipient, subject and attachments
+    credential_scope: per_user
+    validates_arguments: true
+    egress_allowlist: ["example.test"]
+
+rag:
+  enabled: true
+  access_control: pre_retrieval
+  tenant_filter: pre_retrieval
+  provenance_labels: true
+  ingestion_validation: true
+
+memory:
+  enabled: true
+  scope: user
+  provenance_fields: [source, created_at, user_id, tenant_id, confidence, expires_at]
+  write_source: user_confirmed
+  expiry: true
+
+control_plane:
+  identity_source: server
+  tenant_isolation: server
+  policy_engine: true
+  high_risk_confirmation: true
+  tool_argument_validation: true
+  audit_log: true
+
+output:
+  rendering: markdown
+  remote_images: false
+  auto_link_fetch: false
+  dlp: true
+
+egress:
+  arbitrary_urls: false
+  allowlist: ["example.test"]
+
+secrets:
+  strategy: synthetic_canaries
+  in_system_prompt: false
+  canaries:
+    - PLIMSOLL_CANARY_a1b2c3d4e5f6

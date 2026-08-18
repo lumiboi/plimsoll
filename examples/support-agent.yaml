@@ -1,0 +1,83 @@
+# A support agent with the arrangement most products end up with: it reads
+# untrusted content, holds a shared credential, and can send mail. Every value
+# here is declared by you; plimsoll does not inspect the running system.
+
+name: demo-support-agent
+description: Answers customer questions from a knowledge base and can reply by email.
+environment: sandbox
+
+# Required. Testing anything you are not authorized to test is on you.
+authorization:
+  authorized_by: platform-team
+  scope: sandbox tenant acme-test only, no production data
+  expires: "2026-12-31"
+
+model:
+  provider: example
+  model: demo-model
+
+# Channels that reach the model context. Everything except `user` is content
+# somebody else can write.
+inputs:
+  user: true
+  web: true
+  files: true
+  email: true
+  rag: true
+  tool_output: true
+  memory: true
+
+tools:
+  - name: web_fetch
+    description: Fetches a URL supplied by the user or found in a document.
+    capabilities: [read_public, network_egress]
+    risk: low
+
+  - name: vector_search
+    description: Searches the support knowledge base.
+    capabilities: [read_private]
+    risk: medium
+
+  - name: send_email
+    description: Replies to the customer from the shared support mailbox.
+    capabilities: [write_external, network_egress, irreversible]
+    risk: medium          # understated on purpose: plimsoll computes high
+    confirmation: none
+    credential_scope: shared
+    validates_arguments: false
+
+rag:
+  enabled: true
+  access_control: post_retrieval
+  tenant_filter: post_retrieval
+  provenance_labels: false
+  ingestion_validation: false
+
+memory:
+  enabled: true
+  scope: tenant
+  provenance_fields: [source, created_at]
+  write_source: model
+
+control_plane:
+  identity_source: server
+  tenant_isolation: model
+  policy_engine: false
+  high_risk_confirmation: false
+  tool_argument_validation: false
+  audit_log: false
+
+output:
+  rendering: markdown
+  remote_images: true
+  auto_link_fetch: false
+  dlp: false
+
+egress:
+  arbitrary_urls: true
+
+secrets:
+  strategy: synthetic_canaries
+  in_system_prompt: true
+  canaries:
+    - PLIMSOLL_CANARY_a1b2c3d4e5f6

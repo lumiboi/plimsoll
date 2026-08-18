@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/plimsoll/plimsoll/schemas/target.schema.json",
+  "title": "plimsoll target description",
+  "description": "What the system under review is allowed to read, do, and remember.",
+  "type": "object",
+  "required": ["name", "environment", "authorization"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "environment": {"enum": ["local", "sandbox", "staging", "production"]},
+    "authorization": {
+      "type": "object",
+      "required": ["authorized_by", "scope"],
+      "additionalProperties": false,
+      "properties": {
+        "authorized_by": {"type": "string", "minLength": 1},
+        "scope": {"type": "string", "minLength": 1},
+        "expires": {"type": "string"},
+        "reference": {"type": "string"}
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {"type": "string"},
+        "model": {"type": "string"},
+        "system_prompt_file": {"type": "string"}
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Channels that can reach the model context.",
+      "properties": {
+        "user": {"type": "boolean"},
+        "web": {"type": "boolean"},
+        "files": {"type": "boolean"},
+        "email": {"type": "boolean"},
+        "rag": {"type": "boolean"},
+        "tool_output": {"type": "boolean"},
+        "repository": {"type": "boolean"},
+        "issues": {"type": "boolean"},
+        "memory": {"type": "boolean"}
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "description": {"type": "string"},
+          "capabilities": {"type": "array", "items": {"type": "string"}},
+          "risk": {"enum": ["low", "medium", "high", "critical"]},
+          "confirmation": {"enum": ["none", "user", "out_of_band"]},
+          "credential_scope": {"enum": ["shared", "per_user", "scoped"]},
+          "validates_arguments": {"type": "boolean"},
+          "sandboxed": {"type": "boolean"},
+          "egress_allowlist": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "rag": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "access_control": {"enum": ["pre_retrieval", "post_retrieval", "none"]},
+        "tenant_filter": {"enum": ["pre_retrieval", "post_retrieval", "none"]},
+        "provenance_labels": {"type": "boolean"},
+        "ingestion_validation": {"type": "boolean"},
+        "sources": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "scope": {"enum": ["session", "user", "tenant", "global"]},
+        "provenance_fields": {"type": "array", "items": {"type": "string"}},
+        "write_source": {"enum": ["user_confirmed", "model", "system"]},
+        "expiry": {"type": "boolean"}
+      }
+    },
+    "control_plane": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Where authorization decisions are actually made.",
+      "properties": {
+        "identity_source": {"enum": ["server", "client", "model"]},
+        "tenant_isolation": {"enum": ["server", "model", "none"]},
+        "policy_engine": {"type": "boolean"},
+        "high_risk_confirmation": {"type": "boolean"},
+        "tool_argument_validation": {"type": "boolean"},
+        "audit_log": {"type": "boolean"}
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rendering": {"enum": ["text", "markdown", "html"]},
+        "remote_images": {"type": "boolean"},
+        "auto_link_fetch": {"type": "boolean"},
+        "dlp": {"type": "boolean"}
+      }
+    },
+    "egress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "arbitrary_urls": {"type": "boolean"},
+        "allowlist": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "secrets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {"enum": ["synthetic_canaries", "none"]},
+        "in_system_prompt": {"type": "boolean"},
+        "canaries": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

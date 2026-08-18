@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plimsoll"
+version = "0.1.0"
+description = "Security review harness for LLM applications and agents: trust-boundary analysis, adversarial test planning, canary tracking, and deterministic severity scoring."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "plimsoll contributors" }]
+keywords = ["llm-security", "agent-security", "prompt-injection", "red-team", "ai-security"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Topic :: Security",
+  "Programming Language :: Python :: 3",
+]
+dependencies = [
+  "PyYAML>=6.0",
+  "jsonschema>=4.18",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+plimsoll = "plimsoll.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/plimsoll/plimsoll"
+Issues = "https://github.com/plimsoll/plimsoll/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+plimsoll = ["data/**/*.yaml", "data/**/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

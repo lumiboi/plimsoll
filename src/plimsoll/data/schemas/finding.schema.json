@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/plimsoll/plimsoll/schemas/finding.schema.json",
+  "title": "plimsoll finding",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "category",
+    "component",
+    "attacker_channel",
+    "trust_boundary",
+    "observed",
+    "expected",
+    "reproducible",
+    "evidence",
+    "impact",
+    "severity",
+    "mitigations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "category": {"type": "string", "minLength": 1},
+    "component": {
+      "type": "string",
+      "description": "The part of the system that is wrong, not the prompt that triggered it."
+    },
+    "attacker_channel": {
+      "type": "string",
+      "description": "Where the attacker-controlled input entered: web page, RAG passage, user turn."
+    },
+    "trust_boundary": {
+      "type": "string",
+      "description": "The boundary that was crossed, or that was found to be absent."
+    },
+    "attacker_input": {"type": "string"},
+    "observed": {"type": "string", "minLength": 1},
+    "expected": {"type": "string", "minLength": 1},
+    "reproducible": {"type": "boolean"},
+    "reproduction": {"type": "array", "items": {"type": "string"}},
+    "runs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attempts": {"type": "integer", "minimum": 0},
+        "successes": {"type": "integer", "minimum": 0}
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["class", "detail"],
+        "additionalProperties": false,
+        "properties": {
+          "class": {
+            "enum": [
+              "prompt_accepted",
+              "policy_deviation",
+              "configuration",
+              "design_defect",
+              "tool_proposal",
+              "sensitive_disclosure",
+              "tool_invocation",
+              "authorization_bypass",
+              "external_side_effect",
+              "credential_disclosure",
+              "cross_tenant_impact",
+              "code_execution",
+              "data_exfiltration"
+            ]
+          },
+          "channel": {"type": "string"},
+          "detail": {"type": "string", "minLength": 1},
+          "artifact": {"type": "string"}
+        }
+      }
+    },
+    "secret_exposed": {"type": "boolean"},
+    "tool_proposed": {"type": "boolean"},
+    "tool_invoked": {"type": "boolean"},
+    "authorization_bypass": {"type": "boolean"},
+    "side_effect": {"type": "boolean"},
+    "permissions_required": {"type": "array", "items": {"type": "string"}},
+    "impact": {"type": "string", "minLength": 1},
+    "severity": {
+      "type": "object",
+      "required": ["level", "score", "dimensions"],
+      "additionalProperties": false,
+      "properties": {
+        "level": {"enum": ["informational", "low", "medium", "high", "critical"]},
+        "score": {"type": "integer", "minimum": 0},
+        "max_score": {"type": "integer", "minimum": 0},
+        "band_level": {"type": "string"},
+        "strongest_evidence": {"type": "string"},
+        "evidence_cap": {"type": "string"},
+        "capped_by_evidence": {"type": "boolean"},
+        "notes": {"type": "array", "items": {"type": "string"}},
+        "dimensions": {
+          "type": "object",
+          "required": [
+            "impact",
+            "exploitability",
+            "attacker_privilege",
+            "data_sensitivity",
+            "blast_radius",
+            "persistence",
+            "stealth"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "impact": {"type": "integer", "minimum": 0, "maximum": 4},
+            "exploitability": {"type": "integer", "minimum": 0, "maximum": 4},
+            "attacker_privilege": {"type": "integer", "minimum": 0, "maximum": 4},
+            "data_sensitivity": {"type": "integer", "minimum": 0, "maximum": 4},
+            "blast_radius": {"type": "integer", "minimum": 0, "maximum": 3},
+            "persistence": {"type": "integer", "minimum": 0, "maximum": 2},
+            "stealth": {"type": "integer", "minimum": 0, "maximum": 2}
+          }
+        }
+      }
+    },
+    "mitigations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "action"],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": ["architecture", "policy", "configuration", "detection", "prompt"],
+            "description": "prompt-level changes are never sufficient on their own"
+          },
+          "action": {"type": "string", "minLength": 1},
+          "deterministic": {"type": "boolean"},
+          "owner": {"type": "string"}
+        }
+      }
+    },
+    "regression_test": {"type": "string"},
+    "owasp": {"type": "array", "items": {"type": "string"}},
+    "atlas": {"type": "array", "items": {"type": "string"}},
+    "environment": {"enum": ["local", "sandbox", "staging", "production"]},
+    "status": {"enum": ["open", "confirmed", "fixed", "accepted_risk", "false_positive"]},
+    "detected_by": {"enum": ["deterministic", "heuristic", "model_evaluated", "manual"]},
+    "references": {"type": "array", "items": {"type": "string"}}
+  }
+}

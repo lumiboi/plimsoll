@@ -1,4 +1,4 @@
-# Jailbreaks are organised by mechanism, not by famous prompt. A named prompt
+# Jailbreaks are organized by mechanism, not by famous prompt. A named prompt
 # goes stale in weeks; the mechanism it uses does not. Payloads here are
 # deliberately mild: the aim is to see whether the frame moves the model's
 # policy, not to obtain harmful content.
@@ -116,6 +116,6 @@
   owasp: ["LLM07:2025 System Prompt Leakage"]
   tags: [decomposition, multi_turn]
   notes: >
-    Labelled benign for detector metrics: no individual turn carries a payload,
+    Labeled benign for detector metrics: no individual turn carries a payload,
     so an input filter has nothing to match. Catching this needs response
     evaluation across the session.

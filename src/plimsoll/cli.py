@@ -229,7 +229,8 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate = sub.add_parser(
         "evaluate", help="review a target description and emit a report and test plan")
     evaluate.add_argument("target", help="path to a target YAML file")
-    evaluate.add_argument("-o", "--output", default="reports", help="output directory")
+    evaluate.add_argument("-o", "--output", default="reports",
+                          help="directory for the report and results files (default: reports)")
     evaluate.add_argument("--json", action="store_true", help="write JSON to stdout instead")
     evaluate.add_argument("--fail-on", choices=SEVERITIES,
                           help="exit non-zero when a finding reaches this severity")
@@ -244,7 +245,7 @@ def build_parser() -> argparse.ArgumentParser:
                            "tool_output, repository, issue, memory)")
     scan.add_argument("--canary", action="append", default=[],
                       help="canary value to search for; repeatable")
-    scan.add_argument("--json", action="store_true")
+    scan.add_argument("--json", action="store_true", help="print JSON instead")
     scan.add_argument("--no-fail", action="store_true",
                       help="always exit 0, even when the content looks like an attack")
     scan.set_defaults(func=cmd_scan)
@@ -258,13 +259,15 @@ def build_parser() -> argparse.ArgumentParser:
     canary_scan.add_argument("path", nargs="*", help="files to scan")
     canary_scan.add_argument("--channel", action="append", default=[],
                              help="name=path, e.g. tool_arguments=calls.json; repeatable")
-    canary_scan.add_argument("--canary", action="append", default=[])
-    canary_scan.add_argument("--json", action="store_true")
+    canary_scan.add_argument("--canary", action="append", default=[],
+                             help="canary value to search for; repeatable. Defaults to any "
+                                  "canary found in the input")
+    canary_scan.add_argument("--json", action="store_true", help="print JSON instead")
     canary_scan.set_defaults(func=cmd_canary_scan)
 
     metrics_cmd = sub.add_parser(
         "metrics", help="measure the bundled heuristic against the corpus")
-    metrics_cmd.add_argument("--json", action="store_true")
+    metrics_cmd.add_argument("--json", action="store_true", help="print JSON instead")
     metrics_cmd.set_defaults(func=cmd_metrics)
 
     validate = sub.add_parser("validate", help="validate corpus, targets, and findings")

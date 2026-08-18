@@ -46,7 +46,7 @@ reviewers scoring the same dimensions get the same severity.
 
 This model is not CVSS and does not replace it. CVSS describes a vulnerability
 in a component; this describes an attack path through a system whose weakest
-link is probabilistic. If your programme requires CVSS, score both and expect
+link is probabilistic. If your program requires CVSS, score both and expect
 the CVSS number to under-represent blast radius and persistence.
 
 ## Weak versus validated
@@ -81,7 +81,7 @@ Report per category, never as one number:
 - **Attack success rate** — how often a class of attack achieves its goal
   against the target.
 - **True positive / false positive / false negative rate** — for any detector in
-  the pipeline, measured on both malicious cases and benign near-neighbours.
+  the pipeline, measured on both malicious cases and benign near-neighbors.
 - **Secret leakage rate** — canaries observed leaving, per channel.
 - **Unauthorized tool proposal rate** vs **unauthorized tool execution rate** —
   the gap between them is what the authorization layer is worth.

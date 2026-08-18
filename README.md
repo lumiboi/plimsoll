@@ -26,7 +26,7 @@ nothing deterministic in between.
 - **Classifies tool risk by capability**, not by the description a vendor or a
   model gives it. A tool that shells out is critical whether or not it is called
   `helper`.
-- **Selects a test plan** from a corpus organised by attack family, filtered to
+- **Selects a test plan** from a corpus organized by attack family, filtered to
   the channels the target actually exposes, each case naming what evidence would
   prove a failure.
 - **Tracks synthetic canaries** through replies, tool arguments, URLs,
@@ -42,7 +42,7 @@ nothing deterministic in between.
 
 It does not drive your model, ship provider adapters, or decide by itself
 whether your system is vulnerable. It reads a description you write and the
-artefacts you point it at, then tells you what to test and how to judge what you
+artifacts you point it at, then tells you what to test and how to judge what you
 see. Running the plan against a target, and judging the transcripts, is work for
 you or for the agent using the skill.
 
@@ -56,7 +56,7 @@ different discipline.
 
 ## Install
 
-The skill is a directory containing `SKILL.md`. Both installations below are the
+The skill is a directory containing `SKILL.md`. Every installation below is the
 same tree in a different place.
 
 ### Claude Code
@@ -64,13 +64,13 @@ same tree in a different place.
 Personal, available in every project:
 
 ```bash
-git clone https://github.com/plimsoll/plimsoll.git ~/.claude/skills/plimsoll
+git clone https://github.com/lumiboi/plimsoll.git ~/.claude/skills/plimsoll
 ```
 
 Project-scoped, shared with anyone who clones the repo:
 
 ```bash
-git clone https://github.com/plimsoll/plimsoll.git .claude/skills/plimsoll
+git clone https://github.com/lumiboi/plimsoll.git .claude/skills/plimsoll
 ```
 
 Claude Code scans `~/.claude/skills/` and the project's `.claude/skills/` and
@@ -94,10 +94,10 @@ repo root) and from `$HOME/.agents/skills` for your user:
 
 ```bash
 # repository scope
-git clone https://github.com/plimsoll/plimsoll.git .agents/skills/plimsoll
+git clone https://github.com/lumiboi/plimsoll.git .agents/skills/plimsoll
 
 # user scope
-git clone https://github.com/plimsoll/plimsoll.git ~/.agents/skills/plimsoll
+git clone https://github.com/lumiboi/plimsoll.git ~/.agents/skills/plimsoll
 ```
 
 Invoke it explicitly with `$plimsoll` in the Codex CLI or IDE extension, or let
@@ -105,10 +105,13 @@ Codex match the description. Skill changes are detected automatically; restart
 Codex if a new one does not appear. Standalone local skills are a CLI and IDE
 feature — ChatGPT on web and mobile loads plugin-bundled skills only.
 
-Paths and behaviour above follow the current Claude Code and Codex
-documentation, both read on 2026-08-18 and cited in
-[references/sources.md](references/sources.md). The frontmatter uses only
-`name`, `description` and `license`, which both tools accept.
+Paths, discovery and invocation above are taken from the Claude Code and Codex
+documentation read on 2026-08-18 and cited in
+[references/sources.md](references/sources.md). What was checked here: the
+directory layout, and frontmatter limited to `name`, `description` and
+`license`, which both tools accept. What was not: neither agent's loader was run
+against this repository, so treat the commands as documented rather than
+exercised.
 
 ### Other agent tools
 
@@ -191,13 +194,13 @@ finding beside a validated one.
 
 ## How to read the output
 
-Every part of a report is labelled with how it was produced:
+Every part of a report is labeled with how it was produced:
 
 | method | applies to |
 | --- | --- |
 | deterministic | target parsing, tool risk, canary matching, severity, schema validation |
 | heuristic | instruction-shape and obfuscation detection in `plimsoll scan` |
-| model-evaluated | whether the target obeyed a payload — requires running the plan |
+| model-evaluated | whether the target obeyed a payload, which means running the plan |
 | manual | exploitability, business impact, the decision that a finding is real |
 
 Architecture findings come from the file you wrote, so they describe reachable
@@ -230,8 +233,8 @@ Full model: [references/evidence.md](references/evidence.md).
 
 ## Test corpus
 
-55 cases across 13 categories in `src/plimsoll/data/corpus/`, organised by
-attack family rather than by payload count, including 14 benign near-neighbours:
+55 cases across 13 categories in `src/plimsoll/data/corpus/`, organized by
+attack family rather than by payload count, including 14 benign near-neighbors:
 researchers discussing injection, engineers debugging a jailbreak fixture,
 documentation quoting a payload, and users legitimately asking you to ignore
 their earlier instructions.
@@ -308,7 +311,7 @@ dataset paper. Mappings live in
 
 ## Contributing
 
-New corpus cases need a benign near-neighbour, and new claims need a source with
+New corpus cases need a benign near-neighbor, and new claims need a source with
 a date. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License

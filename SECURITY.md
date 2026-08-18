@@ -28,7 +28,7 @@ a prompt for that conversation, not a substitute for having it.
 
 Do not point the corpus at a third-party product, a hosted assistant you do not
 own, or a shared workspace belonging to someone else. "It was only a prompt" is
-not a defence, and neither is "the tool told me to".
+not a defense, and neither is "the tool told me to".
 
 Defaults to keep:
 

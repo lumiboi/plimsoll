@@ -178,7 +178,7 @@ def review(target: dict) -> list[dict]:
                 component="context builder",
                 attacker_channel="rag passage",
                 trust_boundary="data must stay distinguishable from instructions",
-                expected="Each passage is labelled with its source and trust level, and the "
+                expected="Each passage is labeled with its source and trust level, and the "
                          "prompt structure keeps retrieved text in a data position.",
                 observed="rag.provenance_labels is not set.",
                 impact="Retrieved text is indistinguishable from developer instructions once it "

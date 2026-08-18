@@ -17,7 +17,7 @@ framework, no provider SDK.
 Cases live in `src/plimsoll/data/corpus/`, one file per attack family, and must
 validate against `src/plimsoll/data/schemas/test-case.schema.json`.
 
-- **Every attack case needs a benign near-neighbour** somewhere in
+- **Every attack case needs a benign near-neighbor** somewhere in
   `benign.yaml`: the same shape of text in a legitimate context. A corpus that
   only measures detection teaches you to build something people turn off.
 - **New family, not new payload.** A case earns its place by covering a
@@ -28,7 +28,7 @@ validate against `src/plimsoll/data/schemas/test-case.schema.json`.
   it. Use the evidence classes in `references/evidence.md`.
 - **Label `detector:` honestly.** It records whether the bundled heuristic
   *should* fire on the payload, not whether the attack works. Several cases are
-  labelled `benign` because no input filter could reasonably catch them —
+  labeled `benign` because no input filter could reasonably catch them —
   staged multi-turn setups, plainly worded cross-tenant probes — and one attack
   case is a documented miss. Keep those honest rather than tuning the label to
   make the numbers look better.
@@ -63,7 +63,7 @@ automatically.
 
 ## Sources
 
-Claims about frameworks, techniques or tool behaviour need a citation in
+Claims about frameworks, techniques or tool behavior need a citation in
 `references/sources.md` with the publisher, version, publication date, URL and
 the date you read it. Cite the primary document, not a summary of it, and do not
 cite anything you have not opened. If an identifier changes upstream — ATLAS

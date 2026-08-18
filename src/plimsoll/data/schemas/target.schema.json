@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/plimsoll/plimsoll/schemas/target.schema.json",
+  "$id": "https://github.com/lumiboi/plimsoll/schemas/target.schema.json",
   "title": "plimsoll target description",
   "description": "What the system under review is allowed to read, do, and remember.",
   "type": "object",

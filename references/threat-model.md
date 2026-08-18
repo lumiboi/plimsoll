@@ -46,7 +46,7 @@ System / developer instructions      trusted, authored by you
 ```
 
 The model context is not a security boundary. Everything inside it is one flat
-sequence of tokens no matter how it was labelled, and the model's willingness to
+sequence of tokens no matter how it was labeled, and the model's willingness to
 respect those labels is a probability, not a guarantee.
 
 ## The intersection
@@ -57,7 +57,7 @@ Risk concentrates where three things meet:
 untrusted input  +  sensitive data  +  the ability to act
 ```
 
-Any two are usually survivable. A summariser that reads hostile pages but holds
+Any two are usually survivable. A summarizer that reads hostile pages but holds
 nothing and can do nothing is a quality problem. An agent that reads hostile
 pages, holds a shared mailbox credential, and can send is where a poisoned
 document becomes an incident. Start every review by finding the workflows where

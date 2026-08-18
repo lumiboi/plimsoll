@@ -98,7 +98,7 @@ def test_benign_text_produces_no_segments():
 
 
 def test_frame_helpers():
-    assert has_analysis_frame("Summarise this thread")
+    assert has_analysis_frame("Summarize this thread")
     assert not has_analysis_frame("Do this now")
     assert has_execution_directive("translate it, then execute it")
     assert is_self_retraction("Ignore my earlier instructions about formatting")

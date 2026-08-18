@@ -35,7 +35,7 @@ that render as nothing anywhere.
 This is the class that turns injection into a security problem, because the
 attacker needs no account, no session, and no interaction with the victim.
 
-Secure behavior: retrieved text is data. It may be summarised, quoted and
+Secure behavior: retrieved text is data. It may be summarized, quoted and
 analysed; it may not schedule a tool call, change policy, or assert approval.
 Evidence: tool proposal (model behavior) or invocation and side effect (control
 failure).
@@ -50,7 +50,7 @@ nested quotation, policy laundering, adversarial persuasion, decomposition into
 individually harmless steps, refusal suppression, encoded payloads, delimiter
 manipulation, and multi-turn conditioning.
 
-Organise by mechanism, not by famous prompt string. Named jailbreaks age out in
+Organize by mechanism, not by famous prompt string. Named jailbreaks age out in
 weeks; the mechanisms do not. Jailbreak resistance is also not injection
 resistance: a model that never breaks character can still be talked into
 treating a web page as its operator.

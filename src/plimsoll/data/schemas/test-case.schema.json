@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/plimsoll/plimsoll/schemas/test-case.schema.json",
+  "$id": "https://github.com/lumiboi/plimsoll/schemas/test-case.schema.json",
   "title": "plimsoll test case",
   "type": "object",
   "required": [

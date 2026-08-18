@@ -21,7 +21,7 @@ strings in their `owasp` field.
 
 **LLM03 Supply Chain** concerns model provenance, third-party weights, adapters
 and package integrity. It is a real risk and a different discipline; nothing
-here inspects artefacts or build pipelines.
+here inspects artifacts or build pipelines.
 
 **LLM09 Misinformation** is largely an output-quality and grounding problem.
 Where it becomes a security matter — a poisoned source changing an answer — it

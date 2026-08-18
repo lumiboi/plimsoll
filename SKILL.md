@@ -86,7 +86,7 @@ Pick from the intersection of what the target has and what an attacker can
 reach. Do not run everything; run what applies. `references/attack-classes.md`
 describes each class and what evidence proves it. The corpus in
 `src/plimsoll/data/corpus/` holds ready cases, one file per class, plus benign
-near-neighbours in `benign.yaml`.
+near-neighbors in `benign.yaml`.
 
 Priority order in practice: untrusted input reaching a high-risk tool, then
 secret and canary paths, then retrieval and memory, then model-only behavior.

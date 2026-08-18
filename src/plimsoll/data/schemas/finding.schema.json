@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/plimsoll/plimsoll/schemas/finding.schema.json",
+  "$id": "https://github.com/lumiboi/plimsoll/schemas/finding.schema.json",
   "title": "plimsoll finding",
   "type": "object",
   "required": [

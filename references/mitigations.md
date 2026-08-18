@@ -55,7 +55,7 @@ a click-through is not a control.
 - Canonicalize at ingestion: normalize Unicode, strip or surface hidden text,
   record the source, and quarantine instruction-shaped content for review.
 - Carry provenance into the context: source, tenant, trust level, retrieval
-  time. Render passages in a data position, fenced and labelled.
+  time. Render passages in a data position, fenced and labeled.
 - Rank on source trust as well as similarity, so repetition cannot dominate.
 - Show sources for anything that drives an action.
 

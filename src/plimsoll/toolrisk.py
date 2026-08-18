@@ -3,7 +3,7 @@
 Risk comes from what the tool is able to do with the credentials it holds.
 Confirmation prompts, argument validation and sandboxing do not lower that
 number; they are recorded separately as controls, and their absence is recorded
-as a gap. Mixing the two is how a shell tool ends up labelled "medium".
+as a gap. Mixing the two is how a shell tool ends up labeled "medium".
 """
 
 from __future__ import annotations

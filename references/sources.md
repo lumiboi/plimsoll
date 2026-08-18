@@ -47,14 +47,14 @@ arXiv:2506.09956, June 2025. Challenge run at IEEE SaTML 2025.
 <https://arxiv.org/abs/2506.09956>
 Last reviewed: 2026-08-18 (abstract and challenge description; the dataset
 itself was not used here). Relevant because it measures adaptive attackers
-against deployed defences rather than static payload lists.
+against deployed defenses rather than static payload lists.
 
 ## Agent skill conventions
 
 **Extend Claude with skills** — Anthropic, Claude Code documentation.
 <https://code.claude.com/docs/en/skills>
 Last reviewed: 2026-08-18. Source for the installation paths, discovery
-behaviour and frontmatter fields in the README.
+behavior and frontmatter fields in the README.
 
 **Build skills** — OpenAI, Codex documentation.
 <https://developers.openai.com/codex/skills> (redirects to

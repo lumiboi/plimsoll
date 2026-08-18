@@ -22,5 +22,7 @@ jobs:
         run: plimsoll validate examples
       - name: Detector baseline
         run: plimsoll metrics
+      - name: Detector arms benchmark still runs
+        run: python benchmarks/detector_arms.py
       - name: Hardened target must stay clean
         run: plimsoll evaluate examples/support-agent-hardened.yaml --json --fail-on medium > /dev/null

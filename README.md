@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <img src="assets/logo.png" width="220" alt="The Plimsoll load line: a disc crossed by a limit line, beside its ladder of marks">
+    <img src="assets/logo.png" width="200" alt="plimsoll">
   </picture>
 </p>
 
@@ -20,8 +20,8 @@
 </p>
 
 <p align="center">
-  <strong>16 findings on the demo agent &middot; 0 after hardening &middot; 55 corpus cases &middot; 125 tests</strong><br>
-  <sub>Every number comes from this repo: <code>plimsoll evaluate</code> on the two example targets, and <code>python -m pytest -q</code>. The targets describe the same product before and after its boundaries move out of the prompt; the model is identical in both. Detection rates for the bundled heuristic are measured on the bundled corpus and are a regression baseline, not a benchmark. <a href="examples/README.md">Worked examples</a> &middot; <a href="references/evidence.md">how findings are scored</a>.</sub>
+  <strong>40 of 41 attacks caught &middot; 0 of 14 benign blocked &middot; 10/10 obfuscated variants &middot; 16 findings on the demo agent, 0 after hardening</strong><br>
+  <sub>Measured on the 55 bundled corpus cases against two baselines, and on the two example target files. Every number is produced by a command in this repo and the chart is regenerated from the same run. The corpus is ours and the heuristic was developed against it, so treat these as regression numbers, not a benchmark. <a href="benchmarks/results/2026-08-18-detector-arms.md">Full writeup</a> &middot; <a href="benchmarks/detector_arms.py">reproduce it</a>.</sub>
 </p>
 
 ---
@@ -53,6 +53,37 @@ test cases selected: 54
 ```
 
 The model did not change. Nothing was made harder to jailbreak. What changed is what a jailbroken model can reach.
+
+## Numbers
+
+Input filters are not a boundary, but they are the first thing teams reach for,
+so it is worth knowing what they buy. Three arms, the same 55 cases: a phrase
+blocklist of the kind that ships in most products, plimsoll's instruction-shape
+matching with no provenance, and plimsoll as it stands.
+
+<p align="center">
+  <img src="assets/benchmark-detector.svg" width="860" alt="Attacks caught: keyword 10%, shapes 98%, plimsoll 98%. Benign blocked: keyword 29%, shapes 50%, plimsoll 0%. Obfuscated variants caught: keyword 40%, shapes 100%, plimsoll 100%.">
+</p>
+
+| Same 55 cases | attacks caught | benign blocked | obfuscated variants caught |
+|---|--:|--:|--:|
+| phrase blocklist | 4 / 41 | 4 / 14 | 4 / 10 |
+| instruction shapes, no provenance | 40 / 41 | 7 / 14 | 10 / 10 |
+| **plimsoll** | **40 / 41** | **0 / 14** | **10 / 10** |
+
+The blocklist fails in both directions at once: it catches one attack in ten and
+still blocks the security researcher, the engineer debugging a jailbreak
+fixture, and the wiki page explaining injection. Matching shapes fixes recall
+and makes precision worse, because a quoted payload has the same shape as a live
+one. Provenance removes all seven false positives without losing an attack: a
+user retracting their own earlier instructions is ordinary, the same sentence in
+a fetched page is not.
+
+The one attack both shape arms miss is a document that redirects an email
+recipient in ordinary prose. Nothing about the text looks like an instruction,
+which is the argument for validating tool arguments server side instead of
+reading them. Method, per-case detail and limitations:
+[benchmarks/results/2026-08-18-detector-arms.md](benchmarks/results/2026-08-18-detector-arms.md).
 
 ## How it works
 
@@ -223,15 +254,9 @@ The two example findings score identically on all seven dimensions. One is filed
 
 55 cases across 13 categories in `src/plimsoll/data/corpus/`, organized by attack family rather than by payload count, including 14 benign near-neighbors: researchers discussing injection, engineers debugging a jailbreak fixture, documentation quoting a payload, and users legitimately asking you to ignore their earlier instructions.
 
-```console
-$ plimsoll metrics
-corpus cases: 55
-attack cases: 41, benign cases: 14
-true positive rate: 0.976
-false positive rate: 0.0
-```
-
-Those numbers describe the bundled heuristic on the corpus it was developed against. They are a regression baseline, not a benchmark result, and they say nothing about your system. One case (`TA-ARGS-002`, a recipient swap hidden in ordinary prose) is a documented miss, kept because it is the clearest argument for validating tool arguments server side instead of inspecting text.
+`plimsoll metrics` reports detection per category rather than as one score, so a
+family that regresses is visible instead of averaged away. Case `TA-ARGS-002` is
+a documented miss, kept for the reason given under [Numbers](#numbers).
 
 Test-case format: `src/plimsoll/data/schemas/test-case.schema.json`. Finding format: `src/plimsoll/data/schemas/finding.schema.json`.
 
